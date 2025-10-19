@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Examples – Web Programming</title>
+</head>
+<body style="font-family: Arial; background-color: #f0f0f0; padding: 20px;">
+  <h1>JavaScript Demonstration</h1>
+  <p>Натисни кнопки нижче, щоб побачити роботу різних частин коду.</p>
+
+  <button onclick="runObjectExample()">1️⃣ Object Example</button>
+  <button onclick="runAsyncExample()">2️⃣ Async Example</button>
+  <button onclick="runGeneratorExample()">3️⃣ Generator Example</button>
+
+  <script>
+    // === 1️⃣ Приклад роботи з об’єктом і this ===
+    function runObjectExample() {
+      const user = {
+        name: "David",
+        greet() {
+          console.log(`Hello, my name is ${this.name}`);
+          alert(`Hello, my name is ${this.name}`);
+        },
+      };
+      user.greet();
+    }
+
+    // === 2️⃣ Асинхронна функція (await, Promise) ===
+    async function runAsyncExample() {
+      console.log("Fetching data...");
+      alert("Fetching data... (wait 2 sec)");
+
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+
+      console.log("Data received!");
+      alert("Data received!");
+      console.log("This message shows first!");
+    }
+
+    // === 3️⃣ Генератор чисел ===
+    function runGeneratorExample() {
+      function* generateNumbers() {
+        yield 1;
+        yield 2;
+        yield 3;
+      }
+
+      const generator = generateNumbers();
+      const values = [
+        generator.next().value,
+        generator.next().value,
+        generator.next().value,
+      ];
+
+      console.log(values);
+      alert("Generated numbers: " + values.join(", "));
+    }
+  </script>
+</body>
+</html>
